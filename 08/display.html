@@ -6,10 +6,19 @@
   <style>
     /* Do it! li 요소를 가로로 나란히 배치하기 */
     nav > ul {
-      list-style:none;      
+      list-style:none; /* 불릿 없애기 */     
     }
     a {
       text-decoration: none;
+    }
+    li {
+      display: inline-block;
+      width: 100px;
+      height: 40px;
+      text-align: center; /* 가로정렬 */
+      margin: 10px;
+      border: 1px solid #222;
+      line-height: 40px; /* 세로정렬 */
     }
   </style>
 </head>
