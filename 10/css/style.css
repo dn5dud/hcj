@@ -48,7 +48,7 @@ body {
     }
 }
 
-@media screen and (min-width:1440px) {
+@media screen and (min-width:1440px) { /* 너비가 1440px 이상일 때 */
     #container {
         width:1140px;
         margin:50px auto;
