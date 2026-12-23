@@ -49,6 +49,29 @@
           background-color: #546e7a;
       }
 
+      @media screen and (max-width: 768px) { /* 화면 너비가 768px 이하인 경우 */
+        .container {
+          width: 720px;
+          margin: 10px auto;
+          display: block;
+        }
+        .item {
+          height: 200px;
+          margin-bottom: 10px;
+        }
+      }
+
+      @media (max-width: 320px) {
+        .container {
+          width: 300px;
+          margin: 10px auto;
+          display: block;
+        }
+        .item {
+          height: 200px;
+          margin-bottom: 10px;
+        }
+      }
     </style>
   </head>
   <body>
