@@ -26,7 +26,23 @@
   }
 
   /* Do it! 가상 선택자를 사용해 링크 스타일 지정하기 */
+  .navi a:link, a:visited {
+    display: block;
+    font-size: 14px;
+    padding: 10px;
+    text-align: center;
+    text-decoration: none;
+    color: #000;
+  }
 
+  .navi a:hover, a:focus {
+    background-color: #222;
+    color: #fff;
+  }
+
+  .navi a:active {
+    background-color: #f00;
+  }
 </style>
 </head>
 
