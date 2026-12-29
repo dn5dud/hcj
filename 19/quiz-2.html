@@ -4,8 +4,104 @@
 	<meta charset="UTF-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>연습문제 2</title>
+	<style>
+		form {
+			display: flex;
+			flex-wrap: wrap;
+		}
+		label {
+			padding-right: 5px;
+		}
+		input {
+			text-align: center;
+			width: 20px;
+		}
+		button {
+			margin-left: 10px;
+		}
+		table, td {
+			border: 1px solid black;
+			border-collapse: collapse;
+		}
+		table {
+			margin-top: 30px;
+		}
+		td {
+			padding: 10px;
+			text-align: left;
+			width: 70px;
+		}
+	</style>
 </head>
 <body>
-	
+	<form>
+		<label><input type="text" id="row">행</label>
+		<label><input type="text" id="column">열</label>
+		<button id="drawbutton">작성</button>
+		<button id="removebutton">삭제</button>
+	</form>
+
+	<div id="contents"></div>
+
+	<script>
+		document.addEventListener("DOMContentLoaded", function() {
+			let drawbutton = document.querySelector('#drawbutton'); // 작성 버튼
+			let removebutton = document.querySelector('#removebutton'); // 삭제 버튼
+			
+			// 작성 버튼이 클릭되면
+			drawbutton.addEventListener('click', function(event) {
+				event.preventDefault();
+
+				// ① 사용자가 입력한 행 값과 열 값 구하기
+				let row = parseInt(document.querySelector('#row').value); // 행 값 추출
+				let column = parseInt(document.querySelector('#column').value); // 열 값 추출
+
+				// ② 표 만들기
+				removeTable();  // 만들기 전 기존 테이블 삭제
+				createTable(row, column);
+			})
+
+			// 삭제 버튼이 클릭되면
+			removebutton.addEventListener('click', function(event) {
+				event.preventDefault();
+
+				if (confirm("정말 삭제하시겠습니까?")) {
+					removeTable();
+				}
+			})
+
+		})
+		
+		// ② 표 만들기
+		function createTable(row, column) {
+			let table = document.createElement('table'); // 테이블 생성
+
+			for (let i = 0; i < row; i++){
+				let tr = document.createElement('tr');  // 행 갯수만큼 행 생성
+
+				for (let j = 0; j < column; j++) {
+					let td = document.createElement('td');  // 열 갯수만큼 열 생성
+					let text = document.createTextNode(`${i}, ${j}`); // 텍스트 생성
+					td.appendChild(text);  // 열에 텍스트 연결
+					tr.appendChild(td);  // 행에 열 연결
+				}
+
+				table.appendChild(tr);  // 테이블에 행 연결
+			}
+
+			// 만들어진 테이블을 DOM에 표시
+			let contents = document.querySelector('#contents');
+			contents.appendChild(table);
+		}
+
+		// ③ 표 지우기
+		function removeTable() {
+			let table = document.querySelector('table');
+			if (table) { // 테이블이 있을 때에만
+				table.remove();
+			}
+		}
+		
+	</script>
 </body>
 </html>

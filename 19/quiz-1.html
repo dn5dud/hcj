@@ -31,5 +31,33 @@
 		<li><span class="check">&check;</span>할 일 4 </li>
 		<li><span class="check">&check;</span>할 일 5 </li>
 	</ul>
+
+	<script>
+		// let check = document.querySelectorAll('.check'); // 체크 표시 부분
+		// let text = document.querySelectorAll('li'); // 체크 표시 + 텍스트 전체
+
+		// for (let i = 0; i < check.length; i++) {
+		// 	check[i].onclick = () => {
+		// 		text[i].style.color = "#ccc";
+		// 		text[i].style.textDecoration = "line-through";
+		// 	}
+		// }
+
+		// li에만 회색 조건이 붙으므로 span에 걸려있는 check 클래스가 hover 상태가 되었을 경우
+		// 회색 조건보다 .check:hover 조건이 더 우선순위를 가짐
+		// 따라서 회색으로 변한 뒤에도 마우스를 올리면 검정으로 변하는 문제가 생김
+		let checks = document.querySelectorAll('.check');
+
+		for (let i = 0; i < checks.length; i++) {
+			// 체크 표시가 클릭되면
+			checks[i].addEventListener("click", function() {
+				// check에 직접적으로(인라인으로) 색상 변경을 명령하여
+				// .check:hover 상태가 되어도 회색으로 유지됨
+				this.style.color = "#ccc"; // 체크 표시 색 변경
+				this.parentNode.style.color = "#ccc";  // 부모노드 색 변경
+				this.parentNode.style.textDecoration = "line-through"; // 부모노드 취소선 
+			});
+		}
+	</script>
 </body>
 </html>
