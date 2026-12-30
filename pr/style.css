@@ -1,0 +1,375 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: #111;
+  color: #fff;
+}
+section {
+  padding: 40px 10%;
+}
+section h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+}
+section h3 {
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* 헤더 영역 */
+header {
+  width: 100%;
+  height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url(images/header-bg.jpg) center no-repeat;
+  background-size: cover;
+  padding: 10px 8%;
+  position: relative;
+}
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  color: red;
+}
+
+.lang {  /* 한국어 버튼 */
+  border: 1px solid #fff;
+  color: #fff;
+  border-radius: 3px;
+  background: 0%;
+  width: 110px;
+  height: 35px;
+  line-height: 35px;
+  cursor: pointer;
+}
+.lang i:nth-child(1) { /* 지구본 아이콘 */
+  margin-right: 8px;
+}
+.lang i:nth-child(2) { /* 한국어 텍스트 */
+  margin-left: 5px;
+}
+
+.login {  /* 로그인 버튼 */
+  background: red;
+  color: white;
+  border: none;
+  border-radius: 3px;
+  width: 70px;
+  margin-left: 8px;
+  height: 35px;
+  line-height: 35px;
+  cursor: pointer;
+}
+
+.header-content { /* 헤더 본문 */
+  text-align: center;
+  position: absolute;  /* header 태그 기준 */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.header-content h2 {
+  font-size: 60px;
+  margin: 10px;
+}
+.header-content h3 {
+  font-size: 20px;
+  font-weight: lighter;
+  margin-bottom: 20px;
+}
+.header-content p {
+  font-size: 18px;
+  font-weight: lighter;
+}
+.add-email {
+  background-color: #fff;
+  border-radius: 4px;
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.add-email input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  margin-left: 20px;
+}
+.add-email button {
+  border: 0;
+  background-color: red;
+  color: #fff;
+  font-size: 15px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+/* 반응형 (헤더) */
+@media only screen and (max-width: 768px) { /* 너비가 768px 이하일 때 */
+  .logo {
+    font-size: 20px;
+  }
+  .login {
+    /* padding: 5px 10px; */
+    height: 30px;
+    line-height: 30px;
+  }
+  .lang {
+    /* padding: 4px 8px; */
+    height: 30px;
+    line-height: 30px;
+  }
+  .header-content {
+    width: 90%;
+  }
+  .header-content h2 {
+    font-size: 48px;
+    line-height: 50px;
+  }
+  .header-content h3 {
+    font-size: 20px;
+  }
+  .add-email button {
+    font-size: 12px;
+    padding: 10px 15px;
+  }
+}
+
+/* 배너 영역 */
+.banner-content {
+  border-radius: 6px;
+  background: linear-gradient(to right, #651c3d 0%, #280a2b 60%);
+  padding: 40px;
+  margin-bottom: 40px;
+}
+#banner p {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 30px;
+}
+#banner button {
+  border: 0;
+  outline: 0;
+  border-radius: 5px;
+  background: rgba(128, 128, 128, 0.4);
+  padding: 10px 20px;
+  color: #fff;
+  font-weight: 500;
+  cursor: pointer;
+}
+.select-menu {
+  background-color: #2b2b2b;
+  color: #fff;
+  padding: 5px 10px;
+}
+
+/* 멤버십 영역 */
+.membership-content {
+  border-radius: 6px;
+  background: linear-gradient(to right, rgb(101, 28, 61, 0.9) 0%, rgba(40, 10, 43, 0.5) 60%), url(images/membership-bg.png) no-repeat right center;
+  padding: 60px 40px;
+  margin-bottom: 40px;
+}
+.membership-content p {
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 30px;
+}
+
+/* 선택 가이드 영역 */
+#choice p {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 30px;
+}
+.choice-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 30px;
+}
+.card {
+  flex: 1;
+  border: 0;
+  outline: 0;
+  border-radius: 10px;
+  background: linear-gradient(to bottom, rgba(25, 32, 68, 1) 0%, rgba(32, 19, 34, 1) 62%);
+  padding: 40px;
+  height: 300px;
+  position: relative;
+}
+.bean-img {
+  width: 80px;
+  position: absolute;
+  bottom: 20px;
+  right: 10px;
+}
+.bean-img img {
+  width: 100%;
+  height: auto;
+}
+
+/* 반응형 (선택 가이드 영역) */
+@media only screen and (max-width: 768px) { /* 너비가 768px 이하일 때 */
+  .card {
+    flex-basis: 100%;
+  }
+}
+@media only screen and (min-width: 769px) and (max-width: 1220px) {
+  /* 너비가 768px 이상 1220px 이하일 때 */
+  .card {
+    flex-basis: calc(50% - 15px);
+  }
+}
+
+/* FAQ 영역 */
+.faq .accordion {
+  width: 100%;
+  max-width: 750px;
+  margin: 60px auto;
+}
+.accordion li {
+  list-style: none;
+  width: 100%;
+  padding: 5px;
+}
+.accordion li label {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  font-size: 25px;
+  font-weight: 500;
+  background: #303030;
+  margin-bottom: 2px;
+  cursor: pointer;
+  position: relative;
+}
+.accordion li label::after {
+  content: '\2b';
+  font-size: 40px;
+  position: absolute;
+  right: 20px;
+  transition: 0.5s;
+}
+.accordion input[type="radio"] {
+  display: none;
+}
+.accordion .content {
+  background: #3b3b3b;
+  font-size: 22px;
+  line-height: 1.6;
+  text-align: left;
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+}
+.accordion input[type="radio"]:checked + label + .content {
+  /* 라디오 타입 input이 체크되면 본문 부분 */
+  max-height: 600px;
+  padding: 30px 20px;
+}
+.accordion input[type="radio"]:checked + label::after {
+  /* 라디오 타입 input이 체크되면 레이블 + 부분 */
+  transform: rotate(-135deg);
+}
+.newsletter {
+  padding: 20px 10px;
+}
+
+/* 푸터 영역 */
+footer {
+  padding: 60px 10%;
+}
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 30px;
+}
+.footer-content a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+  text-decoration: none;
+}
+.left {
+  flex-basis: 60%;
+}
+.center, .right {
+  flex-basis: 20%;
+  vertical-align: top;
+}
+.col h2 {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+.col h3 {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 26px;
+  margin-bottom: 20px;
+}
+.footer-nav { /* 매장안내, 이용약관 등 */
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  margin-bottom: 40px;
+}
+.footer-nav li:not(:last-child) {
+  padding-right: 20px;
+  border-right: 1px solid #eee;
+}
+.footer-info { /* 상호, 주소 등 */
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.7);
+}
+.socials { /* SNS 아이콘 */
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+}
+.socials a {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+}
+.copyright {
+  margin-top: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 16px;
+}
+.footer-content p {
+  font-size: 14px;
+  line-height: 0.6;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 20px;
+}
+
+/* 반응형 (푸터) */
+@media only screen and (max-width: 768px) {
+  /* 너비가 768px 이하일 때 */
+  .footer-content {
+    display: flex;
+    flex-direction: column;
+  }
+  .col {
+    flex-basis: 100%;
+  }
+  .col h2 {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 28px;
+    margin-bottom: 20px;
+  }
+  .col h3 {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+}
